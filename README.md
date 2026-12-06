@@ -1,84 +1,75 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400"></a></p>
+# newsia-web
 
-<p align="center">
-<a href="https://travis-ci.org/laravel/framework"><img src="https://travis-ci.org/laravel/framework.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Newsia: REST API portal berita Indonesia berbasis Laravel 8 dengan autentikasi token Laravel Sanctum. Walau namanya `newsia-web`, isi repo ini adalah API; halaman web hanya `welcome` bawaan Laravel.
 
-## Newsia RESTful API
+## Endpoint
 
-Newsia adalah website penyedia berita Indonesia sebagai wadah informasi baru atau informasi mengenai sesuatu yang sedang terjadi, dibuat menggunakan framework laravel 8. Lalu apa keunggulannya? 
+Didefinisikan di `routes/api.php`:
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+| Metode | Endpoint | Token | Fungsi |
+|---|---|---|---|
+| POST | `/api/register` | tidak | Registrasi pengguna |
+| POST | `/api/login` | tidak | Login, mengembalikan token bearer |
+| GET | `/api/profile` | ya | Profil pengguna yang login |
+| GET | `/api/user` | ya | Data pengguna yang login |
+| POST | `/api/logout` | ya | Logout |
+| resource | `/api/berita` | ya | Daftar, tambah, lihat, ubah, hapus berita |
 
-Laravel dapat diakses dan menyediakan alat yang diperlukan develeper.
-Database bisa menggunakan migrate atau import dari file db_newsia.sql yang sudah disediakan
+## Stack
 
-## Auth 
+- PHP 7.3 atau 8.0, Laravel 8, Laravel Sanctum, `fruitcake/laravel-cors`
+- MySQL. Skema bisa dibuat dengan migrasi Laravel atau diimpor dari `db_newsia.sql` di akar repo.
 
-Berikut adalah authentication untuk registrasi di API Newsia
+## Menjalankan
 
-<p align=“center”>
-<a href="https://i.imgur.com/PqMB4Ou.png"><img src="https://i.imgur.com/PqMB4Ou.png" alt=“Build Status”></a>
-</br>
+```bash
+composer install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate        # atau impor db_newsia.sql
+php artisan serve
+```
 
-Setelah berhasil registrasi, admin bisa melakukan login dan akan mendapatkan token dengan tipe bearir
+## Tangkapan layar
 
-<p align=“center”>
-<a href="https://i.imgur.com/dgwVF08.png"><img src="https://i.imgur.com/dgwVF08.png" alt=“Build Status”></a>
-</br>
+Registrasi:
 
-Setelah berhasil login, admin bisa mengakses profile, dengan memasukan access token yang sudah didapat
+![Registrasi](https://i.imgur.com/PqMB4Ou.png)
 
-<p align=“center”>
-<a href="https://i.imgur.com/pSJYt7j.png"><img src="https://i.imgur.com/pSJYt7j.png" alt=“Build Status”></a>
-</br>
+Login, mendapatkan token bearer:
 
-Dengan access token yang didapat, admin bisa melakukan post berita terbaru
+![Login](https://i.imgur.com/dgwVF08.png)
 
-<p align=“center”>
-<a href="https://i.imgur.com/LTPB5lJ.png"><img src="https://i.imgur.com/LTPB5lJ.png" alt=“Build Status”></a>
-</br>
+Profil dengan access token:
 
-Atau bisa melakukan fetch data
+![Profil](https://i.imgur.com/pSJYt7j.png)
 
-<p align=“center”>
-<a href="https://i.imgur.com/Ex3fUn6.png"><img src="https://i.imgur.com/Ex3fUn6.png" alt=“Build Status”></a>
-</br>
+Menambah berita:
 
-Maupun mencari fetch/mencari data tertentu
+![Tambah berita](https://i.imgur.com/LTPB5lJ.png)
 
-<p align=“center”>
-<a href="https://i.imgur.com/B2OoEzZ.png"><img src="https://i.imgur.com/B2OoEzZ.png" alt=“Build Status”></a>
-</br>
+Mengambil data berita:
 
-lalu admin juga bisa mengeditnya
+![Ambil berita](https://i.imgur.com/Ex3fUn6.png)
 
-<p align=“center”>
-<a href="https://i.imgur.com/eDIxfHD.png"><img src="https://i.imgur.com/eDIxfHD.png" alt=“Build Status”></a>
-</br>
+Mencari berita tertentu:
 
-dan juga menghapusnya
+![Cari berita](https://i.imgur.com/B2OoEzZ.png)
 
-<p align=“center”>
-<a href="https://i.imgur.com/6rE9dTT.png"><img src="https://i.imgur.com/6rE9dTT.png" alt=“Build Status”></a>
-</br>
+Mengubah berita:
 
-Setelah itu admin bisa melakukan logout
+![Ubah berita](https://i.imgur.com/eDIxfHD.png)
 
-<p align=“center”>
-<a href="https://i.imgur.com/DmfQxKf.png"><img src="https://i.imgur.com/DmfQxKf.png" alt=“Build Status”></a>
-</br>
+Menghapus berita:
 
+![Hapus berita](https://i.imgur.com/6rE9dTT.png)
 
-## License
+Logout:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+![Logout](https://i.imgur.com/DmfQxKf.png)
+
+## Lisensi
+
+Kerangka Laravel berlisensi [MIT](https://opensource.org/licenses/MIT).
+
+Sebelumnya bernama `1818046_newsia`.
